@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "exercise_id": "NET-EX1-2026",
+  "group_id": "NML-G088",
+  "genai_tool": "ChatGPT",
+  "genai_task_type": "Interpreting an unexpected capture result (HTTP GET over IPv6 despite curl -4) and explaining L2/L3 addressing, using our own Wireshark frames and measurements",
+  "prompt_excerpt": "I captured my own traffic in Wireshark on macOS (Wi-Fi, iPhone hotspot). My laptop IPv4 is 172.20.10.4, default gateway 172.20.10.1. ... the HTTP GET (frame 24) used IPv6: destination 2606:4700:3036::ac43:8473, even though I ran \"curl -4\". The Ethernet destination MAC in frame 24 is 2a:d5:b1:e2:a0:64, the same MAC as the gateway in my ping (frame 9). 1. Why is the Ethernet destination MAC the gateway's MAC and not the server's? 2. Why might the HTTP request have used IPv6 instead of IPv4? 3. Is the IPv6 address related to the IPv4 address 172.67.132.115?",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim_text": "The Ethernet destination MAC in the HTTP GET is the default gateway's MAC because the server is outside the local subnet; the IP destination stays the remote server while MAC addresses change on every hop.",
+      "initial_confidence_1_to_5": 5,
+      "evidence_type": "Wireshark frames/fields; measurements.json",
+      "evidence_reference": "capture.pcapng: frame 24 eth.dst = 2a:d5:b1:e2:a0:64 (IPv6 dst 2606:4700:3036::ac43:8473); frame 9 ICMP echo request to 172.20.10.1 has the same eth.dst; frame 47 ARP target 172.20.10.1 = 2a:d5:b1:e2:a0:64. measurements.json: subnet_mask 255.255.255.240 (172.20.10.0/28), default_gateway 172.20.10.1.",
+      "verification_result": "Correct",
+      "challenged_ai": false,
+      "follow_up_question_asked": false,
+      "interpretation_changed_after_verification": false,
+      "final_confidence_1_to_5": 5,
+      "final_decision": "Accept",
+      "justification": "The server address is outside 172.20.10.0/28, and frames 9, 24 and 47 show the same destination MAC for the gateway and for the remote server. Only the AI's illustrative packet was inaccurate: it showed IPv4 destination 172.67.132.115, while frame 24 actually uses IPv6. This does not affect the L2/L3 explanation."
+    },
+    {
+      "claim_id": "C2",
+      "claim_text": "The IPv6 HTTP GET in frame 24 probably belongs to another process (e.g. a browser) or to a different connection, not to the curl -4 command.",
+      "initial_confidence_1_to_5": 5,
+      "evidence_type": "Wireshark frames/fields; program output (curl -v, dig)",
+      "evidence_reference": "capture.pcapng frame 24: http.user_agent = curl/8.6.0, http.host = httpforever.com; capture filter included tcp port 80 and the capture contains a single HTTP GET (TCP 57386 -> 80, frames 21-42). dig AAAA httpforever.com = 2606:4700:3031::6815:4d2, 2606:4700:3036::ac43:8473. curl -4 -v on the same laptop: 'Connected to httpforever.com (172.67.132.115) port 80'. No ~/.curlrc or curl alias (/usr/bin/curl).",
+      "verification_result": "Incorrect",
+      "challenged_ai": true,
+      "follow_up_question_asked": true,
+      "interpretation_changed_after_verification": true,
+      "final_confidence_1_to_5": 1,
+      "final_decision": "Reject",
+      "justification": "The User-Agent in frame 24 proves the request came from curl, and the port-80 capture contains only one GET. After we challenged it, the AI agreed and revised its explanation to say -4 was probably not applied to that run. curl -4 does enforce IPv4 on this laptop, and the IPv6 destination is a real AAAA record of the site. So the most likely cause is that -4 was omitted in that run, not another process."
+    }
+  ],
+  "conflict_with_own_evidence_observed": true,
+  "conflict_resolution": "Claim C2 contradicted frame 24 (User-Agent curl/8.6.0, single GET). We sent the AI this evidence and it changed its explanation. Its follow-up also said the DNS response in our capture returned AAAA records. That is not what the capture shows: frames 8 and 19 contain only A records. The AAAA records came from our separate dig query. We kept our evidence over the AI's statements in both cases.",
+  "uncertainty_identified": true,
+  "uncertainty_description": "We cannot prove from the capture which arguments curl received in that run. The User-Agent identifies the client, not its options. So the exact reason the GET used IPv6 (most likely -4 omitted) remains unconfirmed. In an earlier capture on the same network (capture_attempt3.pcapng, frames 10-13), curl's GET went over IPv4 to 104.21.4.210.",
+  "additional_evidence_requested": true,
+  "additional_evidence_needed": "Repeat the capture while running 'curl -4 -v http://httpforever.com/'. Then check that the 'Connected to' address printed by curl matches the IPv4 destination of the GET frame in Wireshark.",
+  "overall_reflection": "We trusted all three AI answers fully (5/5) before checking them. Verification against our own frames showed that the L2/L3 explanation and the IPv4/IPv6 address relationship were right. However, the AI's main explanation for the unexpected IPv6 result was wrong, and its follow-up again stated a fact that was not in our capture. Packet fields such as User-Agent, MAC addresses and DNS answers were more reliable than the AI's guesses. We learned to treat AI output as a hypothesis to test, not as evidence."
+}

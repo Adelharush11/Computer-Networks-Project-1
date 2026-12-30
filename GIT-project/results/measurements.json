@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "group_id": "NML-G088",
+  "timestamp_utc": "2026-11-19T10:44:27.642684+00:00",
+  "host": {
+    "hostname": "h-MacBook-Pro-sl-tl.local",
+    "os": "Darwin",
+    "ipv4": "172.20.10.4",
+    "subnet_mask": "255.255.255.240",
+    "default_gateway": "172.20.10.1",
+    "interface": "en0"
+  },
+  "measurements": {
+    "ping": [
+      {
+        "target": "example.com",
+        "command": "ping",
+        "exit_code": 0,
+        "raw_output": "PING example.com (104.20.23.154): 56 data bytes\n64 bytes from 104.20.23.154: icmp_seq=0 ttl=55 time=28.032 ms\n64 bytes from 104.20.23.154: icmp_seq=1 ttl=55 time=20.290 ms\n64 bytes from 104.20.23.154: icmp_seq=2 ttl=55 time=22.035 ms\n64 bytes from 104.20.23.154: icmp_seq=3 ttl=55 time=35.403 ms\n\n--- example.com ping statistics ---\n4 packets transmitted, 4 packets received, 0.0% packet loss\nround-trip min/avg/max/stddev = 20.290/26.440/35.403/5.918 ms\n",
+        "error": "",
+        "rtt_ms": [
+          28.032,
+          20.29,
+          22.035,
+          35.403
+        ],
+        "packets_sent": 4,
+        "packets_received": 4,
+        "packet_loss_pct": 0.0,
+        "rtt_min_ms": 20.29,
+        "rtt_avg_ms": 26.44,
+        "rtt_max_ms": 35.403
+      },
+      {
+        "target": "1.1.1.1",
+        "command": "ping",
+        "exit_code": 0,
+        "raw_output": "PING 1.1.1.1 (1.1.1.1): 56 data bytes\n64 bytes from 1.1.1.1: icmp_seq=0 ttl=54 time=25.194 ms\n64 bytes from 1.1.1.1: icmp_seq=1 ttl=54 time=27.556 ms\n64 bytes from 1.1.1.1: icmp_seq=2 ttl=54 time=17.334 ms\n64 bytes from 1.1.1.1: icmp_seq=3 ttl=54 time=31.463 ms\n\n--- 1.1.1.1 ping statistics ---\n4 packets transmitted, 4 packets received, 0.0% packet loss\nround-trip min/avg/max/stddev = 17.334/25.387/31.463/5.160 ms\n",
+        "error": "",
+        "rtt_ms": [
+          25.194,
+          27.556,
+          17.334,
+          31.463
+        ],
+        "packets_sent": 4,
+        "packets_received": 4,
+        "packet_loss_pct": 0.0,
+        "rtt_min_ms": 17.334,
+        "rtt_avg_ms": 25.387,
+        "rtt_max_ms": 31.463
+      }
+    ],
+    "traceroute": {
+      "target": "example.com",
+      "command": "traceroute",
+      "exit_code": 0,
+      "raw_output": " 1  172.20.10.1  4.714 ms\n 2  *\n 3  172.25.80.33  27.203 ms\n 4  172.25.51.130  63.119 ms\n 5  172.25.51.146  32.505 ms\n 6  172.27.27.130  37.596 ms\n 7  172.27.27.133  45.261 ms\n 8  212.143.12.92  32.013 ms\n 9  212.143.12.121  41.408 ms\n10  207.232.57.143  27.571 ms\n11  212.150.71.151  29.925 ms\n12  104.20.23.154  38.214 ms\n",
+      "error": "traceroute: Warning: example.com has multiple addresses; using 104.20.23.154\ntraceroute to example.com (104.20.23.154), 12 hops max, 40 byte packets\n",
+      "hops": [
+        {
+          "hop": 1,
+          "address": "172.20.10.1",
+          "rtt_ms": [
+            4.714
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 2,
+          "address": null,
+          "rtt_ms": [],
+          "timeout": true
+        },
+        {
+          "hop": 3,
+          "address": "172.25.80.33",
+          "rtt_ms": [
+            27.203
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 4,
+          "address": "172.25.51.130",
+          "rtt_ms": [
+            63.119
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 5,
+          "address": "172.25.51.146",
+          "rtt_ms": [
+            32.505
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 6,
+          "address": "172.27.27.130",
+          "rtt_ms": [
+            37.596
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 7,
+          "address": "172.27.27.133",
+          "rtt_ms": [
+            45.261
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 8,
+          "address": "212.143.12.92",
+          "rtt_ms": [
+            32.013
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 9,
+          "address": "212.143.12.121",
+          "rtt_ms": [
+            41.408
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 10,
+          "address": "207.232.57.143",
+          "rtt_ms": [
+            27.571
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 11,
+          "address": "212.150.71.151",
+          "rtt_ms": [
+            29.925
+          ],
+          "timeout": false
+        },
+        {
+          "hop": 12,
+          "address": "104.20.23.154",
+          "rtt_ms": [
+            38.214
+          ],
+          "timeout": false
+        }
+      ]
+    }
+  },
+  "delay_models": {
+    "processing_s": 0.0005,
+    "queueing_s": 0.001,
+    "transmission_s": 0.0012,
+    "propagation_s": 0.0005,
+    "nodal_s": 0.0032
+  },
+  "summary": "Host: IPv4 172.20.10.4, mask 255.255.255.240, gateway 172.20.10.1 (interface en0).\nPing example.com: 4 replies, RTT min/avg/max = 20.29/26.44/35.403 ms, loss 0.0%.\nPing 1.1.1.1: 4 replies, RTT min/avg/max = 17.334/25.387/31.463 ms, loss 0.0%.\nTraceroute example.com: 12 hops, last hop 104.20.23.154 at 38.214 ms. No reply from hop(s) 2.\nDelay model: d_proc 0.0005 s + d_queue 0.001 s + d_trans 0.0012 s + d_prop 0.0005 s = d_nodal 0.0032 s (3.2 ms)."
+}
